@@ -95,7 +95,7 @@ button.active {
 }
 
 .logo {
-  font-size: 26px;
+  display: flex;
   color: var(--accent);
 }
 
@@ -735,8 +735,9 @@ button.active {
     display: none;
   }
 
-  .logo {
-    font-size: 22px;
+  .logo svg {
+    width: 28px;
+    height: 28px;
   }
 
   .clock {

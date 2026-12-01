@@ -1,6 +1,7 @@
 import type { Dashboard, PlantSummary } from '../types'
 import type { ControlAction } from '../api'
 import { hhmm, num } from '../format'
+import { Logo } from './Logo'
 
 interface Props {
   data: Dashboard
@@ -20,7 +21,9 @@ export function Header({ data, plants, selected, onSelect, onControl }: Props) {
   return (
     <header className="header">
       <div className="brand">
-        <span className="logo">◉</span>
+        <span className="logo">
+          <Logo size={34} />
+        </span>
         <div>
           <div className="title">Eco Pulse</div>
           <div className="subtitle">Автопилот НМУ · демо на симуляторе</div>
