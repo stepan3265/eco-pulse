@@ -15,14 +15,21 @@ import java.util.Map;
 @Service
 public class SimulationService {
 
+    /** Через сколько после окончания сценария начинать заново, если включён повтор. */
+    private static final long LOOP_PAUSE_MS = 60_000;
+
     private final Map<String, PlantRun> runs = new LinkedHashMap<>();
+    private final boolean loop;
+    private long finishedAt = 0;
 
     private boolean running = true;
     private int ticksPerSecond;
     private long lastTickAt = 0;
 
-    public SimulationService(@Value("${ecopulse.simulation.ticks-per-second:1}") int ticksPerSecond) {
+    public SimulationService(@Value("${ecopulse.simulation.ticks-per-second:1}") int ticksPerSecond,
+                             @Value("${ecopulse.simulation.loop:false}") boolean loop) {
         this.ticksPerSecond = ticksPerSecond;
+        this.loop = loop;
         for (Plant plant : Plant.ALL) {
             runs.put(plant.id(), new PlantRun(plant));
         }
@@ -30,13 +37,32 @@ public class SimulationService {
 
     @Scheduled(fixedRate = 50)
     public synchronized void onTimer() {
-        if (!running || isFinished()) {
+        long now = System.currentTimeMillis();
+        if (isFinished()) {
+            restartIfLooping(now);
             return;
         }
-        long now = System.currentTimeMillis();
+        finishedAt = 0;
+        if (!running) {
+            return;
+        }
         if (now - lastTickAt >= 1000L / ticksPerSecond) {
             lastTickAt = now;
             step();
+        }
+    }
+
+    /** На публичном демо сценарий крутится по кругу: минута на финальной картинке — и заново. */
+    private void restartIfLooping(long now) {
+        if (!loop) {
+            return;
+        }
+        if (finishedAt == 0) {
+            finishedAt = now;
+        } else if (now - finishedAt >= LOOP_PAUSE_MS) {
+            finishedAt = 0;
+            running = true;
+            reset();
         }
     }
 

@@ -9,7 +9,8 @@ export default defineConfig({
   },
   build: {
     // Сборка кладётся прямо в бэкенд: один jar отдаёт и API, и интерфейс
-    outDir: '../backend/src/main/resources/static',
+    // На Vercel (там задана переменная VERCEL) — обычная папка dist.
+    outDir: process.env.VERCEL ? 'dist' : '../backend/src/main/resources/static',
     emptyOutDir: true,
   },
 })

@@ -90,6 +90,7 @@ function NmuBanner({ data }: { data: Dashboard }) {
       return (
         <div className="nmu nmu-announced">
           Объявлен НМУ {nmu.regime} степени на {period}
+          {' '}
           <br />
           снизить выбросы на {nmu.requiredReductionPct}%
         </div>
@@ -98,6 +99,7 @@ function NmuBanner({ data }: { data: Dashboard }) {
       return (
         <div className="nmu nmu-active">
           Действует НМУ {nmu.regime} степени до {hhmm(nmu.to)}
+          {' '}
           <br />
           требуется снижение {nmu.requiredReductionPct}%
         </div>

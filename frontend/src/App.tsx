@@ -20,6 +20,7 @@ export default function App() {
   const [plant, setPlant] = useState(plantFromHash)
   const [data, setData] = useState<Dashboard | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [slow, setSlow] = useState(false)
   const plantRef = useRef(plant)
   plantRef.current = plant
 
@@ -45,6 +46,12 @@ export default function App() {
     const id = setInterval(refresh, POLL_MS)
     return () => clearInterval(id)
   }, [refresh])
+
+  // Бесплатный сервер засыпает без посетителей; первый ответ может идти до минуты.
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(true), 4000)
+    return () => clearTimeout(id)
+  }, [])
 
   useEffect(() => {
     const onHash = () => setPlant(plantFromHash())
@@ -72,7 +79,11 @@ export default function App() {
   if (!shown) {
     return (
       <div className="loading">
-        {error ? `Нет связи с бэкендом: ${error}. Запущен ли Spring Boot на :8080?` : 'Загрузка…'}
+        {error
+          ? `Нет связи с бэкендом: ${error}. Запущен ли Spring Boot на :8080?`
+          : slow
+            ? 'Сервер просыпается после простоя — это может занять до минуты…'
+            : 'Загрузка…'}
       </div>
     )
   }

@@ -1,0 +1,13 @@
+# Render Blueprint: Java-бэкенд в Docker. Интерфейс живёт на Vercel.
+services:
+  - type: web
+    name: eco-pulse-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/plants
+    envVars:
+      # Сценарий длится ~2,5 мин; на публичном демо он начинается заново сам
+      - key: ECOPULSE_SIMULATION_LOOP
+        value: "true"

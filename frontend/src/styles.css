@@ -730,3 +730,145 @@ button.active {
     padding: 4px 8px;
   }
 }
+
+/* ---------- телефон */
+
+@media (max-width: 700px) {
+  /* Шапка компактная и не закреплена: на телефоне она съедала полэкрана. */
+  .header {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand clock'
+      'tabs tabs'
+      'nmu nmu'
+      'controls controls';
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .clock {
+    grid-area: clock;
+    text-align: right;
+  }
+
+  .clock-time {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .plant-tabs {
+    grid-area: tabs;
+  }
+
+  .plant-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .nmu {
+    grid-area: nmu;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .nmu br {
+    display: none;
+  }
+
+  .controls {
+    grid-area: controls;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .controls button {
+    padding: 6px 9px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .layout {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .col-main {
+    gap: 12px;
+  }
+
+  .panel,
+  .card {
+    padding: 12px;
+  }
+
+  /* Карта первой, под ней список площадок. */
+  .plants-panel {
+    gap: 12px;
+  }
+
+  /* Заголовок, потом карта, потом цифры и список. */
+  .plants-side {
+    display: contents;
+  }
+
+  .plants-panel h2 {
+    order: -2;
+    margin: 0;
+  }
+
+  .plants-panel .kz-map {
+    order: -1;
+  }
+
+  .plants-kpi strong {
+    font-size: 22px;
+  }
+
+  .plant-heading {
+    font-size: 16px;
+  }
+
+  .status {
+    grid-template-columns: 20px minmax(0, 1fr);
+    font-size: 13px;
+  }
+
+  .status-since {
+    grid-column: 2;
+  }
+
+  /* Котлы — лента с прокруткой вбок вместо четырёх экранов вниз. */
+  .boilers {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -12px;
+    padding: 0 12px 4px;
+    scroll-padding: 0 12px;
+  }
+
+  .boilers > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+
+  .chart-box {
+    height: 220px;
+  }
+}
