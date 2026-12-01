@@ -1,14 +1,18 @@
-import type { Dashboard } from '../types'
+import type { Dashboard, PlantSummary } from '../types'
+import type { ControlAction } from '../api'
 import { hhmm, num } from '../format'
 
 interface Props {
   data: Dashboard
-  onControl: (action: 'pause' | 'resume' | 'step' | 'reset' | 'speed', speed?: number) => void
+  plants: PlantSummary[]
+  selected: string
+  onSelect: (id: string) => void
+  onControl: (action: ControlAction, speed?: number) => void
 }
 
 const SPEEDS = [1, 3, 10]
 
-export function Header({ data, onControl }: Props) {
+export function Header({ data, plants, selected, onSelect, onControl }: Props) {
   const { network } = data
   const date = new Date(data.time)
   const dateLabel = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
@@ -22,6 +26,20 @@ export function Header({ data, onControl }: Props) {
           <div className="subtitle">Автопилот НМУ · демо на симуляторе</div>
         </div>
       </div>
+
+      <nav className="plant-tabs" aria-label="Площадка">
+        {plants.map((p) => (
+          <button
+            key={p.id}
+            className={`plant-tab lvl-${p.level.toLowerCase()}${p.id === selected ? ' selected' : ''}`}
+            onClick={() => onSelect(p.id)}
+            aria-pressed={p.id === selected}
+          >
+            <span className="plant-dot" />
+            {p.city}
+          </button>
+        ))}
+      </nav>
 
       <div className="clock">
         <div className="clock-time">{hhmm(data.time)}</div>

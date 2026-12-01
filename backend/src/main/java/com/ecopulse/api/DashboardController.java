@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api")
 public class DashboardController {
@@ -16,41 +18,47 @@ public class DashboardController {
         this.simulation = simulation;
     }
 
-    /** Текущее состояние: показания, статусы, журнал, история для графиков. */
+    /** Площадки сотрудника для карты: координаты и сводка статусов. */
+    @GetMapping("/plants")
+    public List<PlantSummaryDto> plants() {
+        return simulation.plants();
+    }
+
+    /** Текущее состояние площадки: показания, статусы, журнал, история для графиков. */
     @GetMapping("/dashboard")
-    public DashboardDto dashboard() {
-        return simulation.snapshot();
+    public DashboardDto dashboard(@RequestParam(required = false) String plant) {
+        return simulation.snapshot(plant);
     }
 
     @PostMapping("/simulation/pause")
-    public DashboardDto pause() {
+    public DashboardDto pause(@RequestParam(required = false) String plant) {
         simulation.setRunning(false);
-        return simulation.snapshot();
+        return simulation.snapshot(plant);
     }
 
     @PostMapping("/simulation/resume")
-    public DashboardDto resume() {
+    public DashboardDto resume(@RequestParam(required = false) String plant) {
         simulation.setRunning(true);
-        return simulation.snapshot();
+        return simulation.snapshot(plant);
     }
 
     /** Один шаг (5 модельных минут) — удобно, когда симуляция на паузе. */
     @PostMapping("/simulation/step")
-    public DashboardDto step() {
+    public DashboardDto step(@RequestParam(required = false) String plant) {
         simulation.step();
-        return simulation.snapshot();
+        return simulation.snapshot(plant);
     }
 
     @PostMapping("/simulation/reset")
-    public DashboardDto reset() {
+    public DashboardDto reset(@RequestParam(required = false) String plant) {
         simulation.reset();
-        return simulation.snapshot();
+        return simulation.snapshot(plant);
     }
 
     /** Скорость: сколько шагов по 5 минут в секунду (1–20). */
     @PostMapping("/simulation/speed")
-    public DashboardDto speed(@RequestParam int ticksPerSecond) {
+    public DashboardDto speed(@RequestParam int ticksPerSecond, @RequestParam(required = false) String plant) {
         simulation.setTicksPerSecond(ticksPerSecond);
-        return simulation.snapshot();
+        return simulation.snapshot(plant);
     }
 }

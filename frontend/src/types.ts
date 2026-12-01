@@ -69,6 +69,7 @@ export interface HistoryPoint {
 }
 
 export interface Dashboard {
+  plantId: string
   time: string
   running: boolean
   finished: boolean
@@ -79,4 +80,17 @@ export interface Dashboard {
   statuses: Status[]
   events: AlertEvent[]
   history: HistoryPoint[]
+}
+
+/** Площадка сотрудника на карте — зеркало PlantSummaryDto. */
+export interface PlantSummary {
+  id: string
+  name: string
+  city: string
+  lat: number
+  lon: number
+  level: Level
+  criticalCount: number
+  warningCount: number
+  nmuPhase: NmuPhase
 }

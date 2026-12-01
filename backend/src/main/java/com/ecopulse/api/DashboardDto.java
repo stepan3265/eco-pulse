@@ -11,6 +11,7 @@ import java.util.Map;
 
 /** Всё, что нужно дашборду, одним ответом. */
 public record DashboardDto(
+        String plantId,
         LocalDateTime time,
         boolean running,
         boolean finished,
