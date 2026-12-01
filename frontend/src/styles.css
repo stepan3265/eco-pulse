@@ -1,28 +1,17 @@
+/* Тема тёмная на всех устройствах */
 :root {
-  --bg: #f4f6f5;
-  --panel: #ffffff;
-  --text: #1c2321;
-  --muted: #6b7772;
-  --border: #dfe5e2;
-  --grid: #edf1ef;
+  --bg: #111615;
+  --panel: #1a2120;
+  --text: #e6ecea;
+  --muted: #8d9a95;
+  --border: #2b3533;
+  --grid: #222b29;
   --accent: #2a9d8f;
   --good: #2a9d8f;
   --lag: #e9a23b;
   --bad: #d64545;
   --info: #3a86ff;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111615;
-    --panel: #1a2120;
-    --text: #e6ecea;
-    --muted: #8d9a95;
-    --border: #2b3533;
-    --grid: #222b29;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 * {
@@ -405,28 +394,18 @@ button.active {
 
 /* ---------- площадки и карта */
 
+/* Тема тёмная на всех устройствах */
 :root {
   --lvl-ok: var(--good);
   --lvl-info: var(--good);
   --lvl-warning: var(--lag);
   --lvl-critical: var(--bad);
-  --map-water: #dde8ef;
-  --map-land: #ffffff;
-  --map-neighbor: #eef1f0;
-  --map-stroke: #b9c6c1;
-  --pin-bg: #1f2a28;
-  --pin-text: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --map-water: #15202a;
-    --map-land: #24302e;
-    --map-neighbor: #1b2321;
-    --map-stroke: #3c4a47;
-    --pin-bg: #eef3f1;
-    --pin-text: #14201d;
-  }
+  --map-water: #15202a;
+  --map-land: #24302e;
+  --map-neighbor: #1b2321;
+  --map-stroke: #3c4a47;
+  --pin-bg: #eef3f1;
+  --pin-text: #14201d;
 }
 
 .plant-dot {
