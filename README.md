@@ -73,14 +73,15 @@ frontend/  React + TypeScript (Vite, Recharts)
 ### Вариант 1. Одной командой (собранный интерфейс отдаёт Spring Boot)
 
 ```bash
-cd frontend
-npm install
-npm run build
-cd ../backend
+cd backend
 ./mvnw spring-boot:run
 ```
 
 На Windows вместо `./mvnw` используйте `mvnw.cmd`. Откройте http://localhost:8080.
+
+Maven сам выполнит `npm install` и `npm run build` во `frontend/`, поэтому после `git pull`
+достаточно перезапустить бэкенд — интерфейс будет свежим. Чтобы пропустить сборку интерфейса
+и запуститься быстрее: `./mvnw spring-boot:run -Dskip.frontend`.
 
 ### Вариант 2. Для разработки (горячая перезагрузка интерфейса)
 
@@ -105,7 +106,7 @@ npm run dev
 
 ```bash
 cd backend
-./mvnw test
+./mvnw test -Dskip.frontend
 ```
 
 `ScenarioMonitoringTest` прогоняет весь вечер и проверяет, что каждая проблема сценария замечена.

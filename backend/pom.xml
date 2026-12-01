@@ -19,6 +19,10 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- На Windows npm запускается как npm.cmd — см. профиль windows ниже -->
+        <npm.executable>npm</npm.executable>
+        <!-- ./mvnw spring-boot:run -Dskip.frontend — запустить без пересборки интерфейса -->
+        <skip.frontend>false</skip.frontend>
     </properties>
 
     <dependencies>
@@ -39,6 +43,64 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
+            <!--
+                Интерфейс собирается вместе с бэкендом: ./mvnw spring-boot:run сам выполняет
+                npm install и npm run build в ../frontend, и сборка попадает в static/.
+                Так после git pull достаточно запустить бэкенд, чтобы увидеть свежий интерфейс.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <executable>${npm.executable}</executable>
+                    <workingDirectory>${project.basedir}/../frontend</workingDirectory>
+                    <skip>${skip.frontend}</skip>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>npm-install</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>
+                                <argument>install</argument>
+                                <argument>--no-audit</argument>
+                                <argument>--no-fund</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>npm-build</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>build</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>windows</id>
+            <activation>
+                <os>
+                    <family>windows</family>
+                </os>
+            </activation>
+            <properties>
+                <npm.executable>npm.cmd</npm.executable>
+            </properties>
+        </profile>
+    </profiles>
 </project>
