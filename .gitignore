@@ -1,0 +1,17 @@
+# Java / Maven
+backend/target/
+
+# Сборка фронтенда кладётся в бэкенд — генерируется командой npm run build
+backend/src/main/resources/static/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

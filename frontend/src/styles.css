@@ -1,0 +1,404 @@
+:root {
+  --bg: #f4f6f5;
+  --panel: #ffffff;
+  --text: #1c2321;
+  --muted: #6b7772;
+  --border: #dfe5e2;
+  --grid: #edf1ef;
+  --accent: #2a9d8f;
+  --good: #2a9d8f;
+  --lag: #e9a23b;
+  --bad: #d64545;
+  --info: #3a86ff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111615;
+    --panel: #1a2120;
+    --text: #e6ecea;
+    --muted: #8d9a95;
+    --border: #2b3533;
+    --grid: #222b29;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+  margin: -4px 0 8px;
+}
+
+.loading,
+.error {
+  padding: 24px;
+}
+
+.error {
+  color: var(--bad);
+}
+
+/* ---------- шапка */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.title {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.subtitle,
+.clock-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.clock-time {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nmu {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.nmu-none {
+  background: var(--grid);
+  color: var(--muted);
+}
+
+.nmu-announced {
+  background: color-mix(in srgb, var(--lag) 18%, transparent);
+  border: 1px solid var(--lag);
+}
+
+.nmu-active {
+  background: color-mix(in srgb, var(--bad) 14%, transparent);
+  border: 1px solid var(--bad);
+  font-weight: 600;
+}
+
+.controls {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.speed {
+  display: flex;
+  gap: 2px;
+}
+
+.finished {
+  color: var(--muted);
+}
+
+/* ---------- сетка */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  padding: 16px 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.col-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+
+.panel,
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* ---------- статусы */
+
+.statuses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  background: var(--grid);
+}
+
+.status.level-critical {
+  border-left-color: var(--bad);
+}
+
+.status.level-warning {
+  border-left-color: var(--lag);
+}
+
+.status.level-ok {
+  border-left-color: var(--good);
+}
+
+.status.level-info {
+  border-left-color: var(--info);
+}
+
+.status-since {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- котлы */
+
+.boilers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.boiler {
+  border-top: 4px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boiler > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.load {
+  display: flex;
+  justify-content: space-between;
+}
+
+.load > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.load > div:last-child {
+  text-align: right;
+}
+
+.reduction-label,
+.gauge-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.reduction.good strong {
+  color: var(--good);
+}
+
+.reduction.lag strong {
+  color: var(--lag);
+}
+
+.reduction.bad strong {
+  color: var(--bad);
+}
+
+.bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grid);
+  overflow: visible;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--muted);
+  transition: width 0.4s;
+}
+
+.reduction.good .bar-fill,
+.bar-fill.good {
+  background: var(--good);
+}
+
+.reduction.lag .bar-fill,
+.bar-fill.lag {
+  background: var(--lag);
+}
+
+.reduction.bad .bar-fill,
+.bar-fill.bad {
+  background: var(--bad);
+}
+
+.bar-target {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--text);
+}
+
+.gauges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- графики */
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chart-box {
+  height: 260px;
+}
+
+/* ---------- журнал */
+
+.log {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 42px 22px 1fr;
+  gap: 4px;
+  font-size: 13px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.event time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .log {
+    position: static;
+    max-height: none;
+  }
+}
