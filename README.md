@@ -109,8 +109,8 @@ Vercel не запускает Java, поэтому интерфейс живё�
 1. **Render** → New → Blueprint → репозиторий `eco-pulse`. Render прочитает `render.yaml` и
    создаст сервис `eco-pulse-api` (бесплатный тариф). Когда он запустится, скопируйте его адрес,
    например `https://eco-pulse-api.onrender.com`, и проверьте `…/api/plants`.
-2. **Vercel** → Add New → Project → репозиторий `eco-pulse`. Настройки сборки берутся из
-   `vercel.json`, ничего менять не нужно. В Environment Variables добавьте
+2. **Vercel** → Add New → Project → репозиторий `eco-pulse`. Root Directory — `frontend`,
+   Application Preset — Vite, остальное по умолчанию. В Environment Variables добавьте
    `VITE_API_URL` = адрес из шага 1 (без `/` в конце) и нажмите Deploy.
 
 Особенности бесплатного Render: без посетителей сервер засыпает через 15 минут, первое
